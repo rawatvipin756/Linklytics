@@ -112,21 +112,21 @@ const averageClicks = totalUrls > 0
 return (
   <div className="min-h-screen bg-slate-950 text-white">
     <main className="max-w-5xl w-full mx-auto px-6 py-10">
-      <header className="flex justify-between items-center mb-10">
-        <div>
-          <h2 className="text-3xl font-bold">Dashboard</h2>
-          <p className="text-slate-400 mt-2">
-            Manage and track your shortened URLs
-          </p>
-        </div>
+      <header className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-5 mb-10">
+  <div>
+    <h2 className="text-3xl font-bold">Dashboard</h2>
+    <p className="text-slate-400 mt-2">
+      Manage and track your shortened URLs
+    </p>
+  </div>
 
-        <button
-          onClick={() => navigate("/")}
-          className="bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-xl font-medium transition"
-        >
-          + Create URL
-        </button>
-      </header>
+  <button
+    onClick={() => navigate("/")}
+    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-xl font-medium transition"
+  >
+    + Create URL
+  </button>
+</header>
 
 <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
 

@@ -53,19 +53,33 @@ const Analytics = () => {
     fetchAnalytics();
   }, [shortCode]);
 
-  if (error) {
-    return (
-      <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center px-6">
-        <p className="text-red-400 text-lg">{error}</p>
+    if (error) {
+  return (
+    <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center px-4">
+      <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center shadow-xl">
+
+        <div className="text-4xl mb-4">⚠️</div>
+
+        <h2 className="text-xl font-bold mb-3">
+          Analytics Unavailable
+        </h2>
+
+        <p className="text-slate-400 text-sm mb-8">
+          {error}
+        </p>
+
         <button
           onClick={() => navigate("/dashboard")}
-          className="mt-5 bg-blue-600 px-5 py-3 rounded-xl"
+          className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition duration-200"
         >
+          <span>←</span>
           Back to Dashboard
         </button>
+
       </div>
-    );
-  }
+    </div>
+  );
+}
 
   if (!analytics) {
     return (
@@ -117,12 +131,7 @@ const Analytics = () => {
             </p>
           </div>
 
-          <button
-            onClick={() => navigate("/dashboard")}
-            className="bg-slate-800 border border-slate-700 px-5 py-3 rounded-xl"
-          >
-            ← Back to Dashboard
-          </button>
+           
         </div>
 
         {/* Statistics */}
@@ -152,57 +161,80 @@ const Analytics = () => {
         </div>
 
         {/* Daily Click Chart */}
-        <div className="bg-slate-900 border border-slate-800 p-7 rounded-2xl mb-8">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 md:p-6">
+  <h2 className="text-xl font-semibold text-white mb-6">
+    Daily Click Activity
+  </h2>
 
-          <h2 className="text-xl font-semibold mb-6">
-            Daily Click Activity
-          </h2>
+  <div className="flex justify-start gap-2 mb-5">
+  <button
+    onClick={() => setDateRange(7)}
+    className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+      dateRange === 7
+        ? "bg-blue-600 text-white"
+        : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+    }`}
+  >
+    7 Days
+  </button>
 
-          <div className="flex gap-3 mb-6">
-          <button
-            onClick={() => setDateRange(7)}
-            className={`px-4 py-2 rounded-lg ${
-              dateRange === 7
-                ? "bg-blue-600 text-white"
-                : "bg-slate-800 text-slate-300"
-            }`}
-          >
-            7 Days
-          </button>
+  <button
+    onClick={() => setDateRange(30)}
+    className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+      dateRange === 30
+        ? "bg-blue-600 text-white"
+        : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+    }`}
+  >
+    30 Days
+  </button>
+</div>
 
-          <button
-            onClick={() => setDateRange(30)}
-            className={`px-4 py-2 rounded-lg ${
-              dateRange === 30
-                ? "bg-blue-600 text-white"
-                : "bg-slate-800 text-slate-300"
-            }`}
-          >
-            30 Days
-          </button>
-        </div>
+  <div className="w-full h-80">
+    <ResponsiveContainer width="100%" height="100%">
+      <LineChart
+        data={chartData}
+        margin={{ top: 10, right: 15, left: -35, bottom: 5 }}
+      >
+        <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
 
-          <div className="w-full h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="date" stroke="#94a3b8" />
-                <YAxis allowDecimals={false} stroke="#94a3b8" />
-                <Tooltip />
-                <Line
-                  type="monotone"
-                  dataKey="clicks"
-                  stroke="#3b82f6"
-                  strokeWidth={3}
-                  dot={{ r: 5 }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
+        <XAxis
+          dataKey="date"
+          stroke="#94a3b8"
+          tick={{ fontSize: 11 }}
+          interval={dateRange === 7 ? 0 : 4}
+        />
+
+        <YAxis
+          stroke="#94a3b8"
+          allowDecimals={false}
+          tick={{ fontSize: 11 }}
+        />
+
+        <Tooltip
+          contentStyle={{
+            backgroundColor: "#0f172a",
+            border: "1px solid #334155",
+            borderRadius: "10px",
+            color: "#fff"
+          }}
+        />
+
+        <Line
+          type="monotone"
+          dataKey="clicks"
+          stroke="#3b82f6"
+          strokeWidth={3}
+          dot={dateRange === 7}
+          activeDot={{ r: 6 }}
+        />
+      </LineChart>
+    </ResponsiveContainer>
+  </div>
+</div>
 
         {/* Recent Clicks */}
-        <div className="bg-slate-900 border border-slate-800 p-7 rounded-2xl mb-8">
+        <div className="bg-slate-900 border border-slate-800 p-7 rounded-2xl mt-8 mb-8">
 
           <h2 className="text-xl font-semibold mb-6">
             Recent Click Activity

@@ -218,7 +218,7 @@ return (
   <div className="min-h-screen bg-slate-950 text-white">
 
     <nav className="bg-slate-900 border-b border-slate-800">
-  <div className="max-w-7xl mx-auto flex justify-between items-center p-6">
+  <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 px-4 py-5">
 
     {/* Logo */}
     <Link to="/" className="text-3xl font-bold text-blue-500">
@@ -226,7 +226,7 @@ return (
     </Link>
 
     {/* Navigation links */}
-    <div className="flex gap-6 text-sm font-medium">
+    <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium">
       <Link to="/" className="text-slate-300 hover:text-blue-400">
         HOME
       </Link>
