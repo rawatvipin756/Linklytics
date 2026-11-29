@@ -32,16 +32,14 @@ const Analytics = () => {
   useEffect(() => {
     const fetchAnalytics = async () => {
       try {
+        const API_URL = "https://linklytics-qqbz.onrender.com";
         const token = localStorage.getItem("token");
 
-        const response = await axios.get(
-          `https://linklytics-qqbz.onrender.com/${shortCode}/analytics`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`
-            }
+        const response = axios.get(`${API_URL}/api/urls/${shortCode}/analytics`, {
+          headers: {
+            Authorization: `Bearer ${token}`
           }
-        );
+        });
 
         setAnalytics(response.data);
       } catch (error) {
