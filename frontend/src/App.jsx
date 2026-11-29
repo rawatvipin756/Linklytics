@@ -32,7 +32,7 @@ const Home=()=>{
     try{
       const token=localStorage.getItem("token");
       const response=await axios.post(
-        "http://localhost:5000/api/urls",
+        "https://linklytics-qqbz.onrender.com/api/urls",
         {originalUrl:url},{
           headers:{
             Authorization: `Bearer ${token}`

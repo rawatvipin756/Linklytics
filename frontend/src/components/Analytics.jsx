@@ -20,7 +20,7 @@ const Analytics = () => {
   const [dateRange, setDateRange] = useState(7);
 
   const handleCopy=async()=> {
-    const shortUrl = `http://localhost:5000/${analytics.shortCode}`;
+    const shortUrl = `https://linklytics-qqbz.onrender.com/${analytics.shortCode}`;
     try{
       await navigator.clipboard.writeText(shortUrl);
       toast.success("Short URL copied");
@@ -35,7 +35,7 @@ const Analytics = () => {
         const token = localStorage.getItem("token");
 
         const response = await axios.get(
-          `http://localhost:5000/api/urls/${shortCode}/analytics`,
+          `https://linklytics-qqbz.onrender.com/${shortCode}/analytics`,
           {
             headers: {
               Authorization: `Bearer ${token}`

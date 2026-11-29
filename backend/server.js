@@ -9,7 +9,9 @@ const authMiddleware = require("./middleware/authMiddleware");
 
 const app=express();
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+  origin: "https://linklytics-seven.vercel.app"
+}));
 app.use("/api/auth",authRoutes);
 
 const PORT=5000;

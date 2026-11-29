@@ -52,7 +52,7 @@ const averageClicks = totalUrls > 0
       try{
         const token=localStorage.getItem("token");
         const response=await axios.get(
-          "http://localhost:5000/api/urls",{
+          "https://linklytics-qqbz.onrender.com/api/urls",{
             headers:{
               Authorization:`Bearer ${token}`
             }
@@ -79,7 +79,7 @@ const averageClicks = totalUrls > 0
     try{
       const token=localStorage.getItem("token");
       const response = await axios.delete(
-        `http://localhost:5000/api/urls/${id}`,{
+        `https://linklytics-qqbz.onrender.com/api/urls/${id}`,{
           headers:{
             Authorization:`Bearer ${token}`
           }
@@ -98,7 +98,7 @@ const averageClicks = totalUrls > 0
   };
 
   const handleCopy=async(shortCode)=> {
-    const shortUrl = `http://localhost:5000/${shortCode}`;
+    const shortUrl = `https://linklytics-qqbz.onrender.com/${shortCode}`;
     try{
       await navigator.clipboard.writeText(shortUrl);
       toast.success("URL copied successfully!");
@@ -245,7 +245,7 @@ return (
 
               <td className="py-5 px-3">
                 <a
-                  href={`http://localhost:5000/${url.shortCode}`}
+                  href={`https://linklytics-qqbz.onrender.com/${url.shortCode}`}
                   target="_blank"
                   rel="noreferrer"
                   className="text-blue-400 hover:text-blue-300"

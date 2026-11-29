@@ -16,7 +16,7 @@ const Signup=({ setIsLoggedIn })=> {
     try{
       setLoading(true);
       const response=await axios.post(
-        "http://localhost:5000/api/auth/signup",
+        "https://linklytics-qqbz.onrender.com/api/auth/signup",
         {name,email,password}
       );
       localStorage.setItem("token",response.data.token);
