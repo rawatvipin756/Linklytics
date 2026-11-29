@@ -1,4 +1,4 @@
-
+import { toast } from "react-toastify";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
@@ -18,6 +18,16 @@ const Analytics = () => {
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const [dateRange, setDateRange] = useState(7);
+
+  const handleCopy=async()=> {
+    const shortUrl = `http://localhost:5000/${analytics.shortCode}`;
+    try{
+      await navigator.clipboard.writeText(shortUrl);
+      toast.success("Short URL copied");
+    }catch(error){
+      toast.error("Failed to copy URL");
+    }
+  };
 
   useEffect(() => {
     const fetchAnalytics = async () => {
@@ -241,6 +251,12 @@ const Analytics = () => {
               <p className="text-blue-400 font-semibold">
                 {analytics.shortCode}
               </p>
+              <button
+                onClick={handleCopy}
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg mt-3 text-white text-sm"
+              >
+                Copy Short URL
+              </button>
             </div>
 
             <div className="border-t border-slate-800 pt-5">
