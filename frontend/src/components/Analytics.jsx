@@ -30,23 +30,28 @@ const Analytics = () => {
   };
 
   useEffect(() => {
-    const fetchAnalytics = async () => {
-      try {
-        const API_URL = "https://linklytics-qqbz.onrender.com";
-        const token = localStorage.getItem("token");
+    
+const fetchAnalytics = async () => {
+  try {
+    const API_URL = "https://linklytics-qqbz.onrender.com";
+    const token = localStorage.getItem("token");
 
-        const response = axios.get(`${API_URL}/api/urls/${shortCode}/analytics`, {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        });
-
-        setAnalytics(response.data);
-      } catch (error) {
-        setError("Unable to fetch analytics. URL may not exist.");
-        console.error("Error fetching analytics:", error);
+    const response = await axios.get(
+      `${API_URL}/api/urls/${shortCode}/analytics`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       }
-    };
+    );
+
+    setAnalytics(response.data);
+  } catch (error) {
+    setError("Unable to fetch analytics. URL may not exist.");
+    console.error("Error fetching analytics:", error);
+  }
+};
+
 
     fetchAnalytics();
   }, [shortCode]);
