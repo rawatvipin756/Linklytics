@@ -139,7 +139,7 @@ app.post("/api/urls",authMiddleware,async (req,res)=> {
       });
     }
     const shortCode=crypto.randomBytes(4).toString("hex");
-    const shortUrl=`http://localhost:${PORT}/${shortCode}`;
+    const shortUrl = `https://linklytics-qqbz.onrender.com/${shortCode}`;
     const newUrl=await Url.create({
       originalUrl,
       shortCode,
