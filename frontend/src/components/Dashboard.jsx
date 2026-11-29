@@ -213,7 +213,7 @@ return (
 
     {/* Keep your existing table here */}
     <div className="w-full overflow-x-auto rounded-xl">
-    <table className="w-full text-left min-w-[750px]">
+    <table className="w-full text-left min-w-187.5">
         <thead>
           <tr className="text-slate-400 text-sm border-b border-slate-700">
             <th className="py-4 px-3 font-medium">Original URL</th>
@@ -237,7 +237,7 @@ return (
               key={url._id}
               className="border-b border-slate-800 hover:bg-slate-800/60 transition"
             >
-              <td className="py-5 px-3 max-w-[220px]">
+              <td className="py-5 px-3 max-w-55">
                 <p className="text-slate-200 truncate" title={url.originalUrl}>
                   {url.originalUrl}
                 </p>

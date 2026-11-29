@@ -137,7 +137,7 @@ const Analytics = () => {
         {/* Statistics */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
 
-          <div className="bg-gradient-to-br from-blue-700 to-indigo-800 p-7 rounded-2xl">
+          <div className="bg-linear-to-br from-blue-700 to-indigo-800 p-7 rounded-2xl">
             <p className="text-blue-100">Total Clicks</p>
             <h2 className="text-4xl font-bold mt-3">
               {analytics.clicks}
