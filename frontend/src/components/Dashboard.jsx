@@ -3,12 +3,38 @@ import {useEffect} from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 
 const Dashboard=()=> {
   const [urls, setUrls] = useState([]);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortBy, setSortBy] = useState("newest");
+
+  const filteredUrls = urls.filter((url) => {
+  return (
+    url.originalUrl.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    url.shortCode.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  });
+
+  const sortedUrls = [...filteredUrls].sort((a, b) => {
+    if (sortBy === "clicks") {
+      return b.clicks - a.clicks;
+    }
+
+    if (sortBy === "newest") {
+      return new Date(b.createdAt) - new Date(a.createdAt);
+    }
+
+    if (sortBy === "oldest") {
+      return new Date(a.createdAt) - new Date(b.createdAt);
+    }
+
+    return 0;
+  });
 
   const totalUrls = urls.length;
 
@@ -134,11 +160,60 @@ return (
       >
         Create URL
       </button>
+      
     </div>
+    
   ) : (
+    
     <div className="overflow-x-auto">
-      <table className="w-full text-left min-w-[750px]">
+      <div className="flex flex-col md:flex-row gap-4 mb-6">
+        {/* Search bar */}
+        <input
+          type="text"
+          placeholder="Search by original URL or short code..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="w-full md:flex-1 px-4 py-3 rounded-lg bg-slate-900 border border-slate-700 text-white outline-none focus:border-blue-500"
+        />
 
+        {/* Sorting dropdown */}
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+          className="w-full md:w-48 px-4 py-3 rounded-lg bg-slate-900 border border-slate-700 text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 cursor-pointer"
+        >
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="clicks">Most Clicks</option>
+        </select>
+      </div>
+
+      {urls.length === 0 ? (
+  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-12 text-center">
+    <div className="text-5xl mb-4">🔗</div>
+
+    <h2 className="text-2xl font-bold text-white mb-3">
+      No URLs Yet!
+    </h2>
+
+    <p className="text-slate-400 mb-6">
+      Start shortening your long URLs and track their performance.
+    </p>
+
+    <Link
+      to="/"
+      className="inline-block px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium"
+    >
+      Create Your First Short URL
+    </Link>
+  </div>
+) : (
+  <>
+    {/* Keep your existing search bar and sorting dropdown here */}
+
+    {/* Keep your existing table here */}
+    <div className="w-full overflow-x-auto rounded-xl">
+    <table className="w-full text-left min-w-[750px]">
         <thead>
           <tr className="text-slate-400 text-sm border-b border-slate-700">
             <th className="py-4 px-3 font-medium">Original URL</th>
@@ -150,7 +225,14 @@ return (
         </thead>
 
         <tbody>
-          {urls.map((url) => (
+          {filteredUrls.length===0?(
+            <tr>
+              <td colSpan="5" className="text-center py-8 text-slate-400">
+                No URLs found.
+              </td>
+            </tr>
+          ):(
+            sortedUrls.map((url) => (
             <tr
               key={url._id}
               className="border-b border-slate-800 hover:bg-slate-800/60 transition"
@@ -208,10 +290,15 @@ return (
                 </div>
               </td>
             </tr>
-          ))}
+          )))}
         </tbody>
 
       </table>
+      </div>
+  </>
+)}
+
+      
     </div>
   )}
 
